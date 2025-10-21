@@ -1,0 +1,72 @@
+<!doctype html> <!-- Indica que el documento está en formato HTML5 -->
+<html lang="es"> <!-- Define el idioma de la página como español -->
+<head>
+  <meta charset="utf-8"> <!-- Permite usar tildes, eñes y caracteres especiales -->
+  <meta name="viewport" content="width=device-width,initial-scale=1"> <!-- Hace que el sitio sea adaptable (responsive) -->
+  <title>Página 3 - Plantilla con hojas de estilo</title> <!-- Título que aparece en la pestaña del navegador -->
+  <link rel="stylesheet" href="pag3.css"> <!-- Enlace al archivo de estilos CSS externo -->
+</head>
+<body> <!-- Inicio del cuerpo del documento -->
+
+  <!-- =======================
+       RADIOS DE CONTROL DEL MENÚ
+       ======================= -->
+  <!-- Los inputs tipo radio controlan qué sección se muestra -->
+  <!-- Todos tienen el mismo "name" (menu), lo que hace que solo uno pueda estar seleccionado -->
+  <input type="radio" id="r-inicio" name="menu" checked> <!-- Radio seleccionado por defecto -->
+  <input type="radio" id="r-actividad" name="menu"> <!-- Radio que mostrará la sección de actividad -->
+  <input type="radio" id="r-profesores" name="menu"> <!-- Radio que mostrará la sección de profesores -->
+  <input type="radio" id="r-contacto" name="menu"> <!-- Radio que mostrará la sección de contacto -->
+
+  <!-- =======================
+       ENCABEZADO O BANNER
+       ======================= -->
+  <header class="banner"> <!-- Encabezado principal del sitio -->
+    <h1>Mi Universidad - Tecnologías Emergentes I</h1> <!-- Título grande -->
+  </header>
+
+  <!-- =======================
+       MENÚ DE NAVEGACIÓN
+       ======================= -->
+  <nav class="menu"> <!-- Barra de navegación -->
+    <!-- Cada label actúa como un botón del menú -->
+    <!-- El atributo "for" enlaza el label con el input radio correspondiente -->
+    <label for="r-inicio" class="menu-item">Inicio</label>
+    <label for="r-actividad" class="menu-item">Actividad</label>
+    <label for="r-profesores" class="menu-item">Profesores</label>
+    <label for="r-contacto" class="menu-item">Contacto</label>
+  </nav>
+
+  <!-- =======================
+       CONTENIDO PRINCIPAL
+       ======================= -->
+  <main class="contenido"> <!-- Contenedor principal de las secciones -->
+    
+    <!-- Sección de Inicio -->
+    <section class="seccion seccion-inicio">
+      <h2>Bienvenido</h2>
+      <p>Esta es la sección de inicio. Aquí va la presentación del laboratorio.</p>
+    </section>
+
+    <!-- Sección de Actividad -->
+    <section class="seccion seccion-actividad">
+      <h2>Actividad</h2>
+      <p>Instrucciones, pasos a seguir y resultados esperados del laboratorio.</p>
+    </section>
+
+    <!-- Sección de Profesores -->
+    <section class="seccion seccion-profesores">
+      <h2>Profesores</h2>
+      <p>Ph.D. Rogelio Mamani Ramos<br>Ing. Brayan Condori Choquevillca :)</p>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section class="seccion seccion-contacto">
+      <h2>Contacto</h2>
+      <p>Email: brayan@gmail.com</p>
+    </section>
+
+  </main> <!-- Fin del contenido principal -->
+
+</body> <!-- Fin del cuerpo del documento -->
+</html> <!-- Fin del documento HTML -->

@@ -1,0 +1,135 @@
+/* pag3.css
+   Plantilla web con banner, menú y contenido dinámico (solo HTML + CSS)
+*/
+
+/* ===============================
+   AJUSTES GENERALES DE LA PÁGINA
+   =============================== */
+* {
+  box-sizing: border-box; /* Incluye el padding y el borde dentro del ancho total de los elementos */
+  margin: 0; /* Elimina márgenes por defecto del navegador */
+  padding: 0; /* Elimina rellenos por defecto */
+  font-family: "Segoe UI", Roboto, Arial, sans-serif; /* Define una fuente moderna y legible */
+}
+
+/* ===============================
+   BANNER (Encabezado principal)
+   =============================== */
+.banner {
+  background: #4a90e2; /* Color de fondo azul del banner */
+  color: white; /* Color del texto en blanco */
+  text-align: center; /* Centra el texto horizontalmente */
+  padding: 30px 20px; /* Espaciado interior: 30px arriba/abajo y 20px a los lados */
+  border: 3px solid #2e6fb7; /* Borde azul más oscuro alrededor del banner */
+}
+
+/* ===============================
+   MENÚ HORIZONTAL
+   =============================== */
+.menu {
+  display: flex; /* Usa flexbox para alinear los elementos del menú en una fila */
+  justify-content: center; /* Centra el contenido del menú horizontalmente */
+  align-items: center; /* Centra los elementos verticalmente dentro del menú */
+  gap: 10px; /* Espacio entre los botones del menú */
+  background: #5aa1e6; /* Color de fondo azul más claro */
+  padding: 12px; /* Espacio interno alrededor del menú */
+  border-top: 3px solid #2e6fb7; /* Línea azul superior */
+  border-bottom: 3px solid #2e6fb7; /* Línea azul inferior */
+}
+
+/* ===========================================
+   OCULTAR LOS RADIOS PERO MANTENER SU FUNCIÓN
+   =========================================== */
+.menu input[type="radio"] {
+  position: absolute; /* Los saca del flujo del documento */
+  opacity: 0; /* Los hace invisibles */
+  pointer-events: none; /* No se pueden hacer clic directamente */
+}
+
+/* ===========================================
+   LABELS COMO BOTONES DEL MENÚ
+   =========================================== */
+.menu .menu-item {
+  cursor: pointer; /* Cambia el cursor a “mano” al pasar por encima */
+  color: white; /* Texto blanco */
+  padding: 10px 22px; /* Espaciado interno del botón */
+  border-radius: 4px; /* Bordes redondeados */
+  font-weight: 600; /* Texto en negrita */
+  letter-spacing: 0.4px; /* Espacio entre letras */
+  transition: background 0.15s, transform 0.08s; /* Efectos suaves al interactuar */
+}
+
+/* Efecto cuando el ratón pasa por encima del botón del menú */
+.menu .menu-item:hover {
+  background: rgba(0,0,0,0.12); /* Cambia el color del fondo ligeramente más oscuro */
+  transform: translateY(-1px); /* Eleva un poco el botón (efecto visual de “flotar”) */
+}
+
+/* ===========================================
+   CONTENEDOR PRINCIPAL DEL CONTENIDO
+   =========================================== */
+.contenido {
+  margin: 20px auto; /* Centra el contenedor horizontalmente */
+  width: calc(100% - 160px); /* Deja márgenes laterales de 80px en total */
+  max-width: 1100px; /* Ancho máximo de 1100px para pantallas grandes */
+  min-height: 420px; /* Altura mínima del área de contenido */
+  border: 3px solid #2e6fb7; /* Borde azul */
+  background: #5aa1e6; /* Fondo azul claro */
+  padding: 36px; /* Espacio interno */
+  color: white; /* Texto en color blanco */
+  display: flex; /* Usa flexbox para centrar el contenido */
+  align-items: center; /* Centra verticalmente */
+  justify-content: center; /* Centra horizontalmente */
+}
+
+/* ===========================================
+   TODAS LAS SECCIONES OCULTAS INICIALMENTE
+   =========================================== */
+.seccion {
+  display: none; /* Oculta todas las secciones por defecto */
+  text-align: center; /* Centra el texto dentro de la sección */
+}
+
+.seccion h2 {
+  font-size: 32px; /* Tamaño de fuente del título de cada sección */
+  margin-bottom: 12px; /* Espacio debajo del título */
+}
+
+/* ===========================================
+   MOSTRAR LA SECCIÓN SEGÚN EL RADIO SELECCIONADO
+   =========================================== */
+/* Cuando el radio "r-inicio" está marcado, muestra la sección de inicio */
+#r-inicio:checked ~ .contenido .seccion-inicio { display: block; }
+/* Cuando el radio "r-actividad" está marcado, muestra la sección de actividad */
+#r-actividad:checked ~ .contenido .seccion-actividad { display: block; }
+/* Cuando el radio "r-profesores" está marcado, muestra la sección de profesores */
+#r-profesores:checked ~ .contenido .seccion-profesores { display: block; }
+/* Cuando el radio "r-contacto" está marcado, muestra la sección de contacto */
+#r-contacto:checked ~ .contenido .seccion-contacto { display: block; }
+
+/* ===========================================
+   RESALTAR EL BOTÓN DEL MENÚ ACTIVO
+   =========================================== */
+#r-inicio:checked + label[for="r-inicio"],
+#r-actividad:checked + label[for="r-actividad"],
+#r-profesores:checked + label[for="r-profesores"],
+#r-contacto:checked + label[for="r-contacto"] {
+  background: rgba(0,0,0,0.18); /* Fondo un poco más oscuro para marcar el botón activo */
+  transform: translateY(-1px); /* Eleva el botón activo */
+}
+
+/* ===========================================
+   DISEÑO ADAPTABLE (RESPONSIVE)
+   =========================================== */
+@media (max-width: 700px) {
+  .menu { 
+    flex-wrap: wrap; /* Hace que los botones del menú se acomoden en varias líneas */
+    gap: 6px; /* Reduce el espacio entre botones */
+    padding: 8px; /* Menos espacio interno */
+  }
+  .contenido { 
+    width: calc(100% - 40px); /* Aumenta el ancho disponible en pantallas pequeñas */
+    padding: 20px; /* Reduce el espacio interno */
+    min-height: 360px; /* Altura mínima más pequeña */
+  }
+}

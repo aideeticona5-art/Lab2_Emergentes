@@ -1,0 +1,27 @@
+#menu { /* Aplica estilos al contenedor con id="menu" */
+    font-family: Arial; /* Define el tipo de letra para el texto del menú */
+}
+
+#menu p { /* Aplica estilos a los párrafos dentro del menú */
+    margin: 0px; /* Elimina los márgenes externos */
+    padding: 0px; /* Elimina los rellenos internos */
+}
+
+#menu a { /* Estilos para los enlaces dentro del menú */
+    display: block; /* Hace que cada enlace ocupe una línea completa (bloque) */
+    padding: 3px; /* Espacio interno alrededor del texto */
+    width: 160px; /* Ancho fijo del bloque del enlace */
+    background-color: #f7f8e8; /* Color de fondo claro para los enlaces */
+    border-bottom: 1px solid #eeeeee; /* Línea divisoria debajo de cada enlace */
+    text-align: center; /* Centra el texto dentro del enlace */
+}
+
+#menu a:link, #menu a:visited { /* Estilos para enlaces normales y visitados */
+    color: #ff0000; /* Color rojo para el texto del enlace */
+    text-decoration: none; /* Quita el subrayado por defecto */
+}
+
+#menu a:hover { /* Estilos cuando el cursor pasa sobre el enlace */
+    background-color: #336699; /* Cambia el fondo a azul */
+    color: #ffffff; /* Cambia el texto a blanco */
+}

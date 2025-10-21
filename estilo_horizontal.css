@@ -1,0 +1,21 @@
+#menuhorizontal { /* Aplica estilo al contenedor <ul> con id="menuhorizontal" */
+    margin: 0; /* Elimina el margen exterior del menú (espacio fuera del contenedor) */
+    padding: 0; /* Elimina el relleno interno del menú (espacio dentro del contenedor) */
+    list-style-type: none; /* Quita los puntos o viñetas de la lista */
+}
+#menuhorizontal a { /* Aplica a todos los enlaces dentro del menú horizontal */
+    width: 100px; /* Define el ancho fijo de cada botón del menú */
+    text-decoration: none; /* Quita el subrayado por defecto de los enlaces */
+    text-align: center; /* Centra el texto dentro del botón */
+    color: #ff0000; /* Pone el texto del enlace en color rojo */
+    background-color: #f7f8e8; /* Da un color de fondo claro (beige) */
+    padding: 3px 5px; /* Agrega espacio interno arriba/abajo (3px) y a los lados (5px) */
+    border-right: 1px solid blue; /* Dibuja una línea divisoria azul entre los botones */
+    display: block; /* Convierte los enlaces en bloques para que ocupen todo el espacio del <li> */
+}
+#menuhorizontal li { /* Aplica a cada elemento de la lista <li> dentro del menú */
+    float: left; /* Hace que los elementos se alineen horizontalmente (uno al lado del otro) */
+}
+#menuhorizontal a:hover { /* Aplica cuando el ratón pasa sobre un enlace */
+    background-color: #336699; /* Cambia el color de fondo a azul */
+}
